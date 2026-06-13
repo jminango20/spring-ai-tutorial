@@ -30,4 +30,16 @@ public class ChatController {
                 .call()
                 .content();
     }
+
+    @PostMapping("/summarizeValidation")
+    public String summarizeValidation(@RequestBody String message) {
+        if (message.trim().split("\\s+").length < 30) {
+            return "Please provide a longer text to summarize.";
+        }
+        return chatClient.prompt()
+                .system(SYSTEM_PROMPT)
+                .user(message)
+                .call()
+                .content();
+    }
 }
