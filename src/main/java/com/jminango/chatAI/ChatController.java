@@ -1,6 +1,7 @@
 package com.jminango.chatAI;
 
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -29,6 +30,15 @@ public class ChatController {
                 .user(message)
                 .call()
                 .content();
+    }
+
+    @PostMapping("/summarizeRaw")
+    public ChatResponse summarizeRaw(@RequestBody String message) {
+        return chatClient.prompt()
+                .system(SYSTEM_PROMPT)
+                .user(message)
+                .call()
+                .chatResponse();
     }
 
     @PostMapping("/summarizeValidation")
